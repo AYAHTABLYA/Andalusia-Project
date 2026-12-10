@@ -41,13 +41,6 @@
   box-shadow: var(--shadow-md);
 }
 
-.value-pillars_icon {
-  margin-bottom: 16px;
-  font-size: 26px;
-  line-height: 1;
-  user-select: none;
-}
-
 .landing-page .value-pillars_title {
   font-size: 14px;
   font-weight: 700;

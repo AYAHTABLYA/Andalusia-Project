@@ -5,6 +5,7 @@ import NavbarContainer from "./Navbar/NavbarContainer";
 import HeroContainer from "./Hero/HeroContainer";
 import ValuePillarsContainer from "./ValuePillars/ValuePillarsContainer";
 import PopularCategoriesContainer from "./PopularCategories/PopularCategoriesContainer";
+import FeaturedCoursesContainer from "./FeaturedCourses/FeaturedCoursesContainer";
 import ComingSoonContainer from "./ComingSoon/ComingSoonContainer";
 import PortalPreviewContainer from "./PortalPreview/PortalPreviewContainer";
 import AccreditationsContainer from "./Accreditations/AccreditationsContainer";
@@ -14,6 +15,7 @@ import TestimonialsContainer from "./Testimonials/TestimonialsContainer";
 import FaqContainer from "./Faq/FaqContainer";
 import ContactCampusContainer from "./ContactCampus/ContactCampusContainer";
 import FooterComponent from "./Footer/FooterComponent";
+import CustomerServiceBot from "../CustomerServiceBot/CustomerServiceBot";
 import "./theme.css";
 
 function LandingPage() {
@@ -34,6 +36,7 @@ function LandingPage() {
         <HeroContainer />
         <ValuePillarsContainer />
         <PopularCategoriesContainer />
+        <FeaturedCoursesContainer />
         <ComingSoonContainer />
         <PortalPreviewContainer />
         <AccreditationsContainer />
@@ -44,6 +47,7 @@ function LandingPage() {
         <ContactCampusContainer />
       </main>
       <FooterComponent />
+      <CustomerServiceBot />
     </div>
   );
 }

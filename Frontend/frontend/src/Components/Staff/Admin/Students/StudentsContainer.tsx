@@ -46,7 +46,7 @@ function StudentsContainer() {
   const toRow = (r: StaffStudentDto) => {
     const pct = r.scheduleId != null ? progress.get(`${r.scheduleId}:${r.id}`) : undefined;
     return [
-      `${r.name} (${r.email})`,
+      r.name,
       r.courseTitle || "—",
       pct != null ? `${Math.round(pct)}%` : "—",
       new Date(r.enrolledAt).toLocaleDateString(),

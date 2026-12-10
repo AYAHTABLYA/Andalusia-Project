@@ -8,14 +8,13 @@ import useStaffTable from "../../../../hooks/staffHooks/useStaffTable";
 import WorkspaceTableComponent from "../../Shared/WorkspaceTable/WorkspaceTableComponent";
 import { AddPersonDialog, EditInstructorDialog } from "../../Shared/StaffActionDialogs";
 
-const COLUMNS = ["Instructor", "Specialization", "Teaching load", "Email", "Status"];
+const COLUMNS = ["Instructor", "Specialization", "Teaching load", "Status"];
 const EMPTY: Paginated<AdminInstructorDto> = { pageIndex: 1, pageSize: 100, count: 0, data: [] };
 
 const toRow = (i: AdminInstructorDto) => [
   i.fullName,
   i.jobTitle || "—",
   `${i.schedulesCount} ${i.schedulesCount === 1 ? "batch" : "batches"}`,
-  i.email || "—",
   i.isActive ? "Active" : "Inactive",
 ];
 

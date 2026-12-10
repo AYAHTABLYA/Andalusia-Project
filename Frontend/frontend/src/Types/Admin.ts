@@ -26,7 +26,12 @@ type CreateStaffUserBody = {
   role: string;
 };
 
-type PagedUsers = { pageIndex: number; pageSize: number; count: number; data: AdminUser[] };
+type PagedUsers = {
+  pageIndex: number;
+  pageSize: number;
+  count: number;
+  data: AdminUser[];
+};
 
 // Content management (FAQs + testimonials shown on the landing page). Guarded by content.manage.
 type AdminFaq = {

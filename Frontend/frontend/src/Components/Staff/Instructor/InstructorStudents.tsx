@@ -14,7 +14,7 @@ export default function InstructorStudents() {
   const batchOf = new Map(data.sessions.map((x) => [x.scheduleId, x.batchCode]));
 
   const toRow = (r: StaffStudentDto) => [
-    `${r.name} (${r.email})`,
+    r.name,
     r.courseTitle || "—",
     (r.scheduleId != null && batchOf.get(r.scheduleId)) || "—",
     new Date(r.enrolledAt).toLocaleDateString(),

@@ -89,7 +89,7 @@ function EnrollDialog({ schedule, onClose, onDone }: {
               className={`coord-pick${picked?.id === l.id ? " is-on" : ""}`} onClick={() => setPicked(l)}
             >
               <span className="staff-avatar staff-avatar--sm staff-avatar--square">{initials(l.name)}</span>
-              <span><strong>{l.name}</strong><small>{l.email}</small></span>
+              <span><strong>{l.name}</strong></span>
             </button>
           ))}
         </div>
@@ -139,7 +139,7 @@ function RosterDialog({ schedule, onClose, onChanged, canManageEnrollments }: { 
           {data.learners.map((l) => (
             <div className="coord-pick" key={l.learnerId}>
               <span className="staff-avatar staff-avatar--sm staff-avatar--square">{initials(l.name)}</span>
-              <span style={{ flex: 1 }}><strong>{l.name}</strong><small>{l.email} · attendance {Math.round(l.progress.attendanceRate)}%</small></span>
+              <span style={{ flex: 1 }}><strong>{l.name}</strong><small>attendance {Math.round(l.progress.attendanceRate)}%</small></span>
               {canManageEnrollments && <button type="button" className="staff-workspace-secondary" disabled={busy === l.progress.enrollmentId}
                 onClick={() => void remove(l.progress.enrollmentId, l.name)}>Remove</button>}
             </div>
