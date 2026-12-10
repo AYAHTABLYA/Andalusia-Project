@@ -542,7 +542,7 @@ export function ReviewSubmissionsDialog({ assignments, onClose }: { assignments:
             return (
               <div key={s.id} style={{ border: "1px solid #e4e6e1", borderRadius: "0.7rem", padding: "0.8rem", display: "grid", gap: "0.5rem" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", gap: "0.5rem", flexWrap: "wrap" }}>
-                  <span><strong>{s.learnerName}</strong><br /><small>{s.email}</small></span>
+                  <span><strong>{s.learnerName}</strong></span>
                   <small>Attempt {s.attemptNumber} · {new Date(s.submittedAt).toLocaleString()} · {s.status}</small>
                 </div>
                 <small>{href ? <a href={href} target="_blank" rel="noreferrer noopener">Open submitted file</a> : s.fileUrl}</small>

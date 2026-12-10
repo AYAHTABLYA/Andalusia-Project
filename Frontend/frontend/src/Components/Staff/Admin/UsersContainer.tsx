@@ -4,7 +4,13 @@ import UsersComponent from "./UsersComponent";
 import useApi from "../../../hooks/academyHooks/useApi";
 import useDebouncedValue from "../../../hooks/academyHooks/useDebouncedValue";
 import { ApiError } from "../../../apis/academyApi";
-import { changeUserRole, createStaffUser, getRoles, getUsers, setUserStatus } from "../../../apis/adminApi";
+import {
+  changeUserRole,
+  createStaffUser,
+  getRoles,
+  getUsers,
+  setUserStatus,
+} from "../../../apis/adminApi";
 import { getStoredUser } from "../../../utils/session";
 import type { CreateStaffUserBody } from "../../../Types/Admin";
 
@@ -27,24 +33,43 @@ function UsersContainer() {
   const [form, setForm] = useState<CreateStaffUserBody>(EMPTY_FORM);
   const [busyId, setBusyId] = useState<number | null>(null);
   const [saving, setSaving] = useState(false);
-  const [message, setMessage] = useState<{ type: "error" | "success"; text: string } | null>(null);
+  const [message, setMessage] = useState<{
+    type: "error" | "success";
+    text: string;
+  } | null>(null);
 
   const debouncedSearch = useDebouncedValue(search, 300);
   const currentUserId = getStoredUser()?.id;
 
   const roles = useApi((signal) => getRoles(signal), []);
   const users = useApi(
-    (signal) => getUsers({ search: debouncedSearch, role: roleFilter, page, pageSize: PAGE_SIZE }, signal),
+    (signal) =>
+      getUsers(
+        {
+          search: debouncedSearch,
+          role: roleFilter,
+          page,
+          pageSize: PAGE_SIZE,
+        },
+        signal,
+      ),
     [debouncedSearch, roleFilter, page],
   );
 
   const fail = (error: unknown) =>
     setMessage({
       type: "error",
-      text: error instanceof ApiError ? error.message : "The request failed. Please try again.",
+      text:
+        error instanceof ApiError
+          ? error.message
+          : "The request failed. Please try again.",
     });
 
-  const run = async (id: number, action: () => Promise<unknown>, success: string) => {
+  const run = async (
+    id: number,
+    action: () => Promise<unknown>,
+    success: string,
+  ) => {
     setBusyId(id);
     setMessage(null);
     try {
@@ -69,8 +94,9 @@ function UsersContainer() {
     setPage(1);
   };
 
-  const handleFormChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  const handleFormChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+  ) => setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
 
   const handleCreate = async (e: FormEvent) => {
     e.preventDefault();
@@ -78,7 +104,10 @@ function UsersContainer() {
     setMessage(null);
     try {
       await createStaffUser(form);
-      setMessage({ type: "success", text: `Account created for ${form.email}.` });
+      setMessage({
+        type: "success",
+        text: `Account created for ${form.firstName} ${form.lastName}.`,
+      });
       setForm(EMPTY_FORM);
       setShowForm(false);
       users.reload();
@@ -114,9 +143,15 @@ function UsersContainer() {
       onToggleForm={() => setShowForm((v) => !v)}
       onFormChange={handleFormChange}
       onCreate={handleCreate}
-      onChangeRole={(id, role) => run(id, () => changeUserRole(id, role), "Role updated.")}
+      onChangeRole={(id, role) =>
+        run(id, () => changeUserRole(id, role), "Role updated.")
+      }
       onSetStatus={(id, isActive) =>
-        run(id, () => setUserStatus(id, isActive), isActive ? "User activated." : "User deactivated.")
+        run(
+          id,
+          () => setUserStatus(id, isActive),
+          isActive ? "User activated." : "User deactivated.",
+        )
       }
       onRetry={users.reload}
     />

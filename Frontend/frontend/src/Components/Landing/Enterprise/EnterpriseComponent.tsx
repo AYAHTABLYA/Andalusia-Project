@@ -1,3 +1,9 @@
+import {
+  RiBarChartBoxLine,
+  RiCheckLine,
+  RiLineChartLine,
+  RiPuzzle2Line,
+} from "react-icons/ri";
 import "./style.css";
 
 function EnterpriseComponent() {
@@ -24,17 +30,23 @@ function EnterpriseComponent() {
 
           <ul className="enterprise_features">
             <li>
-              <span className="enterprise_check">✓</span>
+              <span className="enterprise_check" aria-hidden="true">
+                <RiCheckLine />
+              </span>
               Dedicated Enterprise Portal with real-time attendance and
               assessment tracking
             </li>
             <li>
-              <span className="enterprise_check">✓</span>
+              <span className="enterprise_check" aria-hidden="true">
+                <RiCheckLine />
+              </span>
               Private offline labs &amp; tailored problem statements tailored to
               company datasets
             </li>
             <li>
-              <span className="enterprise_check">✓</span>
+              <span className="enterprise_check" aria-hidden="true">
+                <RiCheckLine />
+              </span>
               Dual certification with CPD Standards &amp; ISO 21001 educational
               compliance
             </li>
@@ -60,21 +72,27 @@ function EnterpriseComponent() {
 
           <div className="enterprise_capabilities">
             <div className="enterprise_capability">
-              <span className="enterprise_capability-icon">📊</span>
+              <span className="enterprise_capability-icon" aria-hidden="true">
+                <RiBarChartBoxLine />
+              </span>
               <div>
                 <strong>Attendance &amp; Assessment Tracking</strong>
                 <p>Follow your team's progress through every session and lab</p>
               </div>
             </div>
             <div className="enterprise_capability">
-              <span className="enterprise_capability-icon">🧩</span>
+              <span className="enterprise_capability-icon" aria-hidden="true">
+                <RiPuzzle2Line />
+              </span>
               <div>
                 <strong>Custom Lab Scenarios</strong>
                 <p>Problem statements built around your own systems and data</p>
               </div>
             </div>
             <div className="enterprise_capability">
-              <span className="enterprise_capability-icon">📈</span>
+              <span className="enterprise_capability-icon" aria-hidden="true">
+                <RiLineChartLine />
+              </span>
               <div>
                 <strong>Skill Growth Reporting</strong>
                 <p>

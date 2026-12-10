@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { RiCustomerService2Fill } from "react-icons/ri";
 import { IoClose } from "react-icons/io5";
 import rawBotDataAr from "../../data/botData.json";
-import rawBotDataEn from "../../data/botDataen.json";
+import rawBotDataEn from "../../data/botDataEn.json";
 import { useSiteLanguage } from "../LanguageSwitcher";
 import "./CustomerServiceBot.css";
 

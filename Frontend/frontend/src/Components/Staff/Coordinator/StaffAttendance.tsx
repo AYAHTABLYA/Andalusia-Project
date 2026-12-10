@@ -159,7 +159,6 @@ export default function StaffAttendance() {
                   <span className="staff-avatar staff-avatar--sm staff-avatar--square">{initials(l.name)}</span>
                   <span>
                     <strong>{l.name}</strong>
-                    <small className="coord-att-email">{l.email}</small>
                   </span>
                 </span>
                 <span className="coord-att-buttons" role="group" aria-label={`Attendance for ${l.name}`}>

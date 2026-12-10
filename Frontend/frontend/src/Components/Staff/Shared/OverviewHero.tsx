@@ -38,14 +38,13 @@ function OverviewHero({ workspace, name, subtitle, pulse, cta }: HeroProps) {
 type ProfileProps = { name: string; email?: string; role: string; photoUrl?: string | null; tiles: Tile[]; loading?: boolean };
 
 // "Who am I" card next to the banner. Tiles are real figures supplied by each dashboard.
-function OverviewProfile({ name, email, role, photoUrl, tiles, loading }: ProfileProps) {
+function OverviewProfile({ name, role, photoUrl, tiles, loading }: ProfileProps) {
   return (
     <section className="ov-profile">
       <div className="ov-profile_top">
         {photoUrl ? <img className="ov-profile_avatar" src={photoUrl} alt="" /> : <span className="ov-profile_avatar">{initials(name || "?")}</span>}
         <div>
           <strong>{name || "—"}</strong>
-          {email && <small>{email}</small>}
         </div>
         <span className="ov-profile_role">{role.replace(/_/g, " ")}</span>
       </div>

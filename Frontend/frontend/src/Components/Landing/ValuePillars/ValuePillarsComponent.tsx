@@ -9,9 +9,6 @@ function ValuePillarsComponent({ pillars }: { pillars: ValuePillar[] }) {
         <div className="value-pillars_grid">
           {pillars.map((pillar) => (
             <div key={pillar.id} className="value-pillars_item">
-              <div className="value-pillars_icon" aria-hidden="true">
-                {pillar.icon}
-              </div>
               <h2 className="value-pillars_title">{pillar.title}</h2>
               <p>{pillar.description}</p>
             </div>

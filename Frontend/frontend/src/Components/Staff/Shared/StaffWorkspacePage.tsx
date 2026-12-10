@@ -467,7 +467,7 @@ export default function StaffWorkspacePage() {
           if (signal.aborted) return;
           setLiveRows(
             rows.map((r) => [
-              `${r.name} (${r.email})`,
+              r.name,
               r.courseTitle || "—",
               "—",
               new Date(r.enrolledAt).toLocaleDateString(),
@@ -603,7 +603,7 @@ export default function StaffWorkspacePage() {
             );
             setLiveRows(
               students.map((r) => [
-                `${r.name} (${r.email})`,
+                r.name,
                 r.courseTitle || "—",
                 (r.scheduleId != null && sched.get(r.scheduleId)) || "—",
                 new Date(r.enrolledAt).toLocaleDateString(),
